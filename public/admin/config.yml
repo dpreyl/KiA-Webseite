@@ -2,12 +2,12 @@ backend:
   name: github
   repo: https://github.com/dpreyl/KiA-Webseite
   branch: main
-  base_url: https://kia-ws.otrtorrent.de
+  base_url: https://kia-webseite.pages.dev
   auth_endpoint: api/auth
 
 locale: de
-site_url: https://kia-ws.otrtorrent.de
-display_url: https://kia-ws.otrtorrent.de
+site_url: https://kia-webseite.pages.dev
+display_url: https://kia-webseite.pages.dev
 media_folder: public/uploads
 public_folder: /uploads
 publish_mode: editorial_workflow
