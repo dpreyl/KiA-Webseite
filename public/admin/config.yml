@@ -1,0 +1,209 @@
+backend:
+  name: github
+  repo: ORGANISATION/REPOSITORY
+  branch: main
+  base_url: https://IHRE-SEITEN-DOMAIN
+  auth_endpoint: api/auth
+
+locale: de
+site_url: https://IHRE-SEITEN-DOMAIN
+display_url: https://IHRE-SEITEN-DOMAIN
+media_folder: public/uploads
+public_folder: /uploads
+publish_mode: editorial_workflow
+
+collections:
+  - name: pages
+    label: Seiten
+    label_singular: Seite
+    folder: content/pages
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    slug: '{{slug}}'
+    summary: '{{title}} · {{path}}'
+    fields:
+      - label: Seitentitel
+        name: title
+        widget: string
+      - label: Seitenadresse
+        name: path
+        widget: string
+        hint: 'Zum Beispiel /kontakt. Bestehende Adressen möglichst beibehalten.'
+      - label: Inhalt
+        name: body
+        widget: markdown
+
+  - name: events
+    label: Veranstaltungen & Freizeiten
+    label_singular: Veranstaltung
+    folder: content/events
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    slug: '{{slug}}'
+    summary: '{{title}} · {{calendarDate}}'
+    fields:
+      - label: Titel
+        name: title
+        widget: string
+      - label: Detailseiten-Adresse
+        name: path
+        widget: string
+        hint: 'Zum Beispiel /veranstaltungen/detail/sommerfreizeit'
+      - label: Im Jahresprogramm zeigen
+        name: showInProgram
+        widget: boolean
+        default: true
+      - label: Auf der Startseite hervorheben
+        name: featured
+        widget: boolean
+        default: false
+      - label: Kategorie
+        name: category
+        widget: select
+        required: false
+        options:
+          - 'Heiliger Geist erleben'
+          - 'Persönlichkeit entwickeln, Beziehungen stärken'
+          - 'Schöpfung erleben, Kreativität entfalten'
+          - 'Anbetung, Gebet, Lobpreis'
+          - 'Jüngerschaft leben'
+          - 'Wort Gottes in Gemeinschaft erleben'
+      - label: Datum im Jahresprogramm
+        name: calendarDate
+        widget: string
+      - label: Datum in der Vorschau
+        name: date
+        widget: string
+      - label: Startdatum
+        name: startDate
+        widget: datetime
+        date_format: 'YYYY-MM-DD'
+        time_format: false
+      - label: Enddatum
+        name: endDate
+        widget: datetime
+        date_format: 'YYYY-MM-DD'
+        time_format: false
+      - label: Untertitel
+        name: subtitle
+        widget: string
+        required: false
+      - label: Kurztext
+        name: summary
+        widget: text
+        required: false
+      - label: Bild
+        name: image
+        widget: image
+        required: false
+      - label: Detailseite
+        name: body
+        widget: markdown
+
+  - name: settings
+    label: Startseite & Navigation
+    files:
+      - name: home
+        label: Startseite
+        file: content/home.json
+        format: json
+        fields:
+          - label: Überschrift
+            name: title
+            widget: string
+          - label: Einleitung
+            name: introduction
+            widget: text
+          - label: Unsere Freunde und Mitglieder
+            name: community
+            widget: text
+          - label: Einladung
+            name: invitation
+            widget: text
+          - label: Titelbild
+            name: image
+            widget: image
+          - label: Themenkarten
+            name: featureCards
+            widget: list
+            summary: '{{fields.label}}'
+            fields:
+              - { label: Titel, name: label, widget: string }
+              - { label: Link, name: href, widget: string, required: false }
+              - { label: Bild, name: image, widget: image }
+              - { label: Bildbeschreibung, name: alt, widget: string, required: false }
+              - { label: Linktext, name: cta, widget: string }
+          - label: Leitbild
+            name: values
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - { label: Titel, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+          - label: Aktuelles – Überschrift
+            name: latestTitle
+            widget: string
+          - label: Aktuelle Meldungen
+            name: latest
+            widget: list
+            summary: '{{fields.label}}'
+            fields:
+              - { label: Datum, name: date, widget: string }
+              - { label: Titel, name: label, widget: string }
+              - { label: Link, name: href, widget: string }
+          - label: Weitere Karten
+            name: moreCards
+            widget: list
+            summary: '{{fields.label}}'
+            fields:
+              - { label: Titel, name: label, widget: string }
+              - { label: Link, name: href, widget: string }
+              - { label: Bild, name: image, widget: image }
+              - { label: Bildbeschreibung, name: alt, widget: string, required: false }
+              - { label: Linktext, name: cta, widget: string }
+          - { label: Veranstaltungen – Überschrift, name: featuredEventsTitle, widget: string }
+          - { label: Linktext, name: moreLabel, widget: string }
+          - { label: Veranstaltungs-Linktext, name: eventMoreLabel, widget: string }
+          - { label: Jahresprogramm – Überschrift, name: programTitle, widget: string }
+          - { label: Programm-Navigation, name: programHeading, widget: string }
+          - { label: Filter-Kategorien, name: categoriesTitle, widget: string }
+          - { label: Alle Kategorien, name: allCategoriesLabel, widget: string }
+          - { label: Zeitraum, name: periodLabel, widget: string }
+      - name: site
+        label: Navigation und Fußbereich
+        file: content/site.json
+        format: json
+        fields:
+          - label: Logo
+            name: logo
+            widget: image
+          - label: Schnellzugriff
+            name: utility
+            widget: list
+            summary: '{{fields.label}}'
+            fields:
+              - { label: Titel, name: label, widget: string }
+              - { label: Link, name: href, widget: string }
+          - label: Hauptnavigation
+            name: navigation
+            widget: list
+            summary: '{{fields.label}}'
+            fields:
+              - { label: Titel, name: label, widget: string }
+              - { label: Link, name: href, widget: string, required: false }
+              - label: Unterseiten
+                name: children
+                widget: list
+                required: false
+                fields:
+                  - { label: Titel, name: label, widget: string }
+                  - { label: Link, name: href, widget: string }
+          - label: Fußnavigation
+            name: footer
+            widget: list
+            summary: '{{fields.label}}'
+            fields:
+              - { label: Titel, name: label, widget: string }
+              - { label: Link, name: href, widget: string }

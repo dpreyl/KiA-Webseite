@@ -1,0 +1,201 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  background: #f3efe6;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  font-family: 'Aptos', 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+.rich-content {
+  max-width: 900px;
+  margin: 0 auto;
+  color: #293830;
+  font-size: 1rem;
+  line-height: 1.78;
+}
+
+.rich-content > * {
+  max-width: 100%;
+}
+
+.rich-content h1,
+.rich-content h2,
+.rich-content h3,
+.rich-content h4 {
+  color: #17231f;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.rich-content h1 {
+  max-width: 18ch;
+  margin: 0 0 2rem;
+  font-size: clamp(2.8rem, 6vw, 5.2rem);
+}
+
+.rich-content h2 {
+  margin: 3rem 0 1rem;
+  font-size: clamp(2rem, 4.2vw, 3.4rem);
+}
+
+.rich-content h3 {
+  margin: 2rem 0 0.7rem;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+.rich-content h4 {
+  margin: 1.6rem 0 0.5rem;
+  font-size: 1.35rem;
+}
+
+.rich-content p,
+.rich-content ul,
+.rich-content ol {
+  max-width: 75ch;
+}
+
+.rich-content a {
+  color: #874a31;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.rich-content img {
+  display: block;
+  height: auto;
+  margin: 1.5rem 0;
+  border-radius: 2px;
+}
+
+.rich-content figure {
+  margin: 2rem 0;
+}
+
+.rich-content figcaption {
+  color: #647169;
+  font-size: 0.83rem;
+}
+
+.rich-content blockquote {
+  margin: 2rem 0;
+  padding: 0.5rem 1.25rem;
+  border-left: 3px solid #ba8052;
+  color: #55635b;
+}
+
+.rich-content table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.rich-content th,
+.rich-content td {
+  padding: 0.65rem;
+  border: 1px solid rgba(23, 35, 31, 0.2);
+  text-align: left;
+}
+
+.rich-content form {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: #fffdf8;
+  border: 1px solid rgba(23, 35, 31, 0.14);
+}
+
+.rich-content form label {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #283a31;
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+
+.rich-content
+  form
+  input:not([type='checkbox']):not([type='radio']):not([type='hidden']):not([type='submit']):not(
+    [type='file']
+  ),
+.rich-content form select,
+.rich-content form textarea {
+  width: min(100%, 620px);
+  min-height: 46px;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid rgba(23, 35, 31, 0.28);
+  border-radius: 2px;
+  background: #f8f5ee;
+  color: #17231f;
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.rich-content form textarea {
+  min-height: 135px;
+  resize: vertical;
+}
+
+.rich-content form input[type='checkbox'],
+.rich-content form input[type='radio'] {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0 0.45rem 0 0;
+  accent-color: #354e41;
+  vertical-align: middle;
+}
+
+.rich-content form input[type='file'] {
+  max-width: 100%;
+}
+
+.rich-content form input[type='submit'],
+.rich-content form button[type='submit'] {
+  justify-self: start;
+  min-height: 45px;
+  padding: 0.7rem 1.15rem;
+  border: 0;
+  background: #17231f;
+  color: #f3efe6;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rich-content form input[type='submit']:hover,
+.rich-content form button[type='submit']:hover {
+  background: #34483e;
+}
+
+.rich-content form input[type='hidden'],
+.rich-content form [hidden] {
+  display: none !important;
+}
+
+@media (max-width: 700px) {
+  .rich-content {
+    font-size: 0.94rem;
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "logo": "/fileadmin/_processed_/7/3/csm_logo26_af0fb6bdbd.png",
+  "utility": [
+    {
+      "label": "Programm",
+      "href": "/veranstaltungen/uebersicht"
+    },
+    {
+      "label": "Unterstützen",
+      "href": "/unterstuetzen"
+    },
+    {
+      "label": "Kontakt",
+      "href": "/kontakt"
+    },
+    {
+      "label": "Anfahrt",
+      "href": "/anfahrt"
+    }
+  ],
+  "navigation": [
+    {
+      "label": "Start",
+      "href": "/start"
+    },
+    {
+      "label": "Über uns",
+      "href": "/aktuelles",
+      "children": [
+        {
+          "label": "Aktuelles",
+          "href": "/aktuelles"
+        },
+        {
+          "label": "Erfahrungen mit Gott",
+          "href": "/ueber-uns/verein-1"
+        },
+        {
+          "label": "Verein",
+          "href": "/ueber-uns/verein"
+        },
+        {
+          "label": "Leitbild",
+          "href": "/ueber-uns/leitbild"
+        },
+        {
+          "label": "Gebet",
+          "href": "/ueber-uns/gebet"
+        },
+        {
+          "label": "Historie",
+          "href": "/ueber-uns/geschichte"
+        }
+      ]
+    },
+    {
+      "label": "Nordalb",
+      "href": "/nordalb/freizeit-und-tagungsstaette",
+      "children": [
+        {
+          "label": "Freizeit- und Tagungsstätte",
+          "href": "/nordalb/freizeit-und-tagungsstaette"
+        },
+        {
+          "label": "Camping-Gelände",
+          "href": "/nordalb/camping-gelaende"
+        },
+        {
+          "label": "Bauprojekt",
+          "href": "/nordalb/bauprojekt"
+        }
+      ]
+    },
+    {
+      "label": "Zeltstadt",
+      "href": "https://zeltstadt-nordalb.de"
+    },
+    {
+      "label": "Zeltstadt 2027",
+      "href": "https://zeltstadt-nordalb.de"
+    },
+    {
+      "label": "Veranstaltungen",
+      "href": "/veranstaltungen/uebersicht",
+      "children": [
+        {
+          "label": "Übersicht",
+          "href": "/veranstaltungen/uebersicht"
+        },
+        {
+          "label": "Anmeldung",
+          "href": "/veranstaltungen/anmeldung"
+        }
+      ]
+    },
+    {
+      "label": "Newsletter",
+      "href": "/medien/newsletter"
+    }
+  ],
+  "footer": [
+    {
+      "label": "Unterstützen",
+      "href": "/unterstuetzen"
+    },
+    {
+      "label": "Aktuelles",
+      "href": "/aktuelles"
+    },
+    {
+      "label": "Kontakt",
+      "href": "/kontakt"
+    },
+    {
+      "label": "Impressum",
+      "href": "/impressum"
+    },
+    {
+      "label": "Datenschutz",
+      "href": "/datenschutz"
+    },
+    {
+      "label": "AGB",
+      "href": "/agb"
+    }
+  ]
+}

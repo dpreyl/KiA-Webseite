@@ -1,0 +1,107 @@
+{
+  "title": "Herzlich Willkommen",
+  "featuredEventsTitle": "Aktuelle Veranstaltungen",
+  "moreLabel": "mehr erfahren...",
+  "eventMoreLabel": "mehr",
+  "introduction": "Kirche im Aufbruch ist eine Erneuerungsbewegung mit Sitz auf der Nordalb/Deggingen.",
+  "community": "Unsere Freunde und Mitglieder kommen aus unterschiedlichsten christlichen Landes- und Freikirchen.",
+  "invitation": "Wir wollen Menschen zu einer persönlichen Nachfolge von Jesus Christus und zu einem Lebensstil der Hingabe und Anbetung herausfordern.",
+  "image": "/fileadmin/_processed_/b/5/csm_cristiano-de-assuncao-P6YhMTNFtXQ-unsplash_7a200bc56c.jpg",
+  "featureCards": [
+    {
+      "label": "Seminare & Veranstaltungen",
+      "href": "/veranstaltungen/uebersicht",
+      "image": "/fileadmin/_processed_/b/5/csm_cristiano-de-assuncao-P6YhMTNFtXQ-unsplash_7a200bc56c.jpg",
+      "alt": "",
+      "cta": "mehr erfahren..."
+    },
+    {
+      "label": "Zeltstadt",
+      "href": "http://www.zeltstadt-nordalb.de",
+      "image": "/fileadmin/_processed_/b/b/csm_Artboard_4projekt_3f3fb7d6af.jpg",
+      "alt": "",
+      "cta": "mehr erfahren..."
+    },
+    {
+      "label": "KiA Jugend",
+      "href": "",
+      "image": "/fileadmin/_processed_/0/1/csm_Artboard_2projekt_9a07809aca.jpg",
+      "alt": "",
+      "cta": "mehr erfahren..."
+    },
+    {
+      "label": "Gebet",
+      "href": "/ueber-uns/gebet",
+      "image": "/fileadmin/_processed_/d/e/csm_Artboard_5projekt_5d59ea1dee.jpg",
+      "alt": "",
+      "cta": "mehr erfahren..."
+    },
+    {
+      "label": "Bauprojekt",
+      "href": "/nordalb/bauprojekt",
+      "image": "/fileadmin/_processed_/7/1/csm_startbild_3b71292c33.jpg",
+      "alt": "",
+      "cta": "mehr erfahren..."
+    },
+    {
+      "label": "Tagungsstätte",
+      "href": "/nordalb/freizeit-und-tagungsstaette",
+      "image": "/fileadmin/_processed_/0/f/csm_Artboard_7projekt_92b85ea258.jpg",
+      "alt": "",
+      "cta": "mehr erfahren..."
+    }
+  ],
+  "values": [
+    {
+      "title": "In Hingabe",
+      "text": "Miteinander in der Gegenwart Gottes stehen"
+    },
+    {
+      "title": "Zu Freiheit & Autorität",
+      "text": "Identität in Jesus Christus finden"
+    },
+    {
+      "title": "In Berufung",
+      "text": "Durch Jesu Vollmacht Schritte tun"
+    }
+  ],
+  "latestTitle": "Aktuelles",
+  "latest": [
+    {
+      "date": "11.12.2026 rot",
+      "label": "Zeltstadt-Bericht im aktuellen Charisma-Heft",
+      "href": "/fileadmin/assets/Zeltstadt_Bericht_in_Charisma_S.10-11_M.Schnabel.pdf"
+    },
+    {
+      "date": "21.09.2026",
+      "label": "Bildergalerie Zeltstadt 2026",
+      "href": "https://zeltstadt-nordalb.de/bilder-zeltstadt-2024"
+    },
+    {
+      "date": "01.01.2026 rot",
+      "label": "Wir suchen dringend Verstärkung für unser Team!",
+      "href": "/fileadmin/downloads/2026_09_Stellenausschreibung_MA_Hauswirtschaft___Kueche_mit_Logo.pdf"
+    }
+  ],
+  "moreCards": [
+    {
+      "label": "Aktuelles",
+      "href": "/aktuelles",
+      "image": "/fileadmin/_processed_/f/1/csm_Element_3-100_7eb665e389.jpg",
+      "alt": "",
+      "cta": "mehr erfahren..."
+    },
+    {
+      "label": "Camping-Gelände",
+      "href": "/nordalb/camping-gelaende",
+      "image": "/fileadmin/_processed_/3/4/csm_camping-kia-nordalb-03_6c79e56170.jpg",
+      "alt": "",
+      "cta": "mehr erfahren..."
+    }
+  ],
+  "programTitle": "Jahresprogramm",
+  "programHeading": "Seminare & Veranstaltungen",
+  "categoriesTitle": "Kategorien",
+  "allCategoriesLabel": "Alle",
+  "periodLabel": "Zeitraum"
+}

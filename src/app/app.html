@@ -1,0 +1,281 @@
+<div class="site-shell" id="top">
+  @if (settings(); as site) {
+    <div class="utility-bar">
+      @for (link of site.utility; track link.href + link.label) {
+        <a [href]="link.href">{{ link.label }}</a>
+      }
+    </div>
+  }
+
+  <header class="site-header">
+    <a class="brand" href="/start" aria-label="Kirche im Aufbruch">
+      @if (settings(); as site) {
+        <img [src]="site.logo" alt="Kirche im Aufbruch" />
+      }
+    </a>
+    <button
+      class="menu-toggle"
+      type="button"
+      [attr.aria-expanded]="menuOpen()"
+      aria-label="Menü"
+      (click)="menuOpen.set(!menuOpen())"
+    >
+      <span></span><span></span>
+    </button>
+    @if (settings(); as site) {
+      <nav class="main-navigation" [class.is-open]="menuOpen()" aria-label="Hauptnavigation">
+        @for (item of site.navigation; track item.label) {
+          @if (item.children?.length) {
+            <details class="navigation-group">
+              <summary>{{ item.label }}</summary>
+              <div class="navigation-menu">
+                @for (child of item.children; track child.href) {
+                  <a [href]="child.href" (click)="closeMenu()">{{ child.label }}</a>
+                }
+              </div>
+            </details>
+          } @else {
+            <a [href]="item.href" [class.is-active]="isActive(item.href)" (click)="closeMenu()">
+              {{ item.label }}
+            </a>
+          }
+        }
+      </nav>
+    }
+  </header>
+
+  @if (isHome() && home(); as page) {
+    <main class="home-page">
+      <section
+        class="hero"
+        [style.background-image]="
+          'linear-gradient(90deg, rgba(16, 28, 27, .8), rgba(16, 28, 27, .12)), url(' +
+          page.image +
+          ')'
+        "
+      >
+        <div class="hero-copy">
+          <h1>{{ page.title }}</h1>
+          <p>{{ page.introduction }}</p>
+          <p>{{ page.community }}</p>
+          <p>{{ page.invitation }}</p>
+          <a class="button button-light" href="/veranstaltungen/uebersicht">
+            Programm <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="feature-grid section-wrap" aria-label="Programm">
+        @for (card of page.featureCards; track card.href + card.label) {
+          <a class="feature-card" [attr.href]="card.href || null">
+            <img [src]="card.image" [alt]="card.alt" loading="lazy" />
+            <div class="feature-card-copy">
+              <h2>{{ card.label }}</h2>
+              <span>{{ card.cta }} <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+        }
+      </section>
+
+      <section class="values-section section-wrap">
+        <div class="values-grid">
+          @for (value of page.values; track value.title) {
+            <article class="value-card">
+              <span class="value-index" aria-hidden="true">0{{ $index + 1 }}</span>
+              <h3>{{ value.title }}</h3>
+              <p>{{ value.text }}</p>
+            </article>
+          }
+        </div>
+      </section>
+
+      <section class="news-section section-wrap">
+        <div class="section-heading section-heading-row">
+          <h2>{{ page.latestTitle }}</h2>
+          <a class="text-link" href="/aktuelles"
+            >{{ page.moreLabel }} <span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <div class="news-grid">
+          @for (item of page.latest; track item.href + item.label) {
+            <a class="news-card" [href]="item.href">
+              <time>{{ item.date }}</time>
+              <h3>{{ item.label }}</h3>
+              <span class="arrow-link" aria-hidden="true">↗</span>
+            </a>
+          }
+        </div>
+      </section>
+
+      <section class="quick-links section-wrap">
+        @for (card of page.moreCards; track card.href + card.label) {
+          <a class="quick-link-card" [href]="card.href">
+            <img [src]="card.image" [alt]="card.alt" loading="lazy" />
+            <span>{{ card.label }}</span>
+            <span class="arrow-link" aria-hidden="true">↗</span>
+          </a>
+        }
+      </section>
+
+      <section class="events-section section-wrap">
+        <div class="section-heading section-heading-row">
+          <h2>{{ page.featuredEventsTitle }}</h2>
+          <a class="text-link" href="/veranstaltungen/uebersicht"
+            >{{ page.moreLabel }} <span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <div class="event-feature-grid">
+          @for (event of featuredEvents(); track event.slug) {
+            <article class="event-feature-card">
+              @if (event.image) {
+                <a class="event-image" [href]="event.path">
+                  <img [src]="event.image" [alt]="event.title" loading="lazy" />
+                </a>
+              }
+              <div class="event-feature-copy">
+                <span class="event-category">{{ event.category }}</span>
+                <a class="event-title" [href]="event.path">{{ event.title }}</a>
+                @if (event.subtitle) {
+                  <p class="event-subtitle">{{ event.subtitle }}</p>
+                }
+                <p class="event-date">{{ event.date }}</p>
+                @if (event.summary) {
+                  <p>{{ event.summary }}</p>
+                  <a class="event-more" [href]="event.path">{{ page.eventMoreLabel }}</a>
+                }
+              </div>
+            </article>
+          }
+        </div>
+      </section>
+
+      <section class="program-preview">
+        <div class="section-wrap program-preview-inner">
+          <div class="section-heading">
+            <span class="eyebrow">{{ page.programHeading }}</span>
+            <h2>{{ page.programTitle }}</h2>
+          </div>
+          <div class="program-preview-list">
+            @for (event of previewEvents(); track event.slug) {
+              <a class="program-row" [href]="event.path">
+                <span class="program-row-date">{{ event.calendarDate }}</span>
+                <span class="program-row-title">{{ event.title }}</span>
+                <span class="program-row-arrow" aria-hidden="true">↗</span>
+              </a>
+            }
+          </div>
+          <a class="button button-dark" href="/veranstaltungen/uebersicht"
+            >{{ page.moreLabel }} <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </section>
+    </main>
+  } @else if (isProgram()) {
+    <main class="program-page page-layout">
+      <section class="program-heading">
+        <span class="eyebrow">{{ home()?.programHeading }}</span>
+        <h1>{{ home()?.programTitle }}</h1>
+      </section>
+      <section class="program-filters" aria-label="Kategorien und Zeitraum">
+        <div class="category-filter">
+          <span class="filter-label">{{ home()?.categoriesTitle }}</span>
+          <div class="category-options">
+            <button
+              type="button"
+              [class.is-selected]="!selectedCategory()"
+              (click)="selectedCategory.set('')"
+            >
+              {{ home()?.allCategoriesLabel }}
+            </button>
+            @for (category of categories(); track category) {
+              <button
+                type="button"
+                [class.is-selected]="selectedCategory() === category"
+                (click)="selectedCategory.set(selectedCategory() === category ? '' : category)"
+              >
+                {{ category }}
+              </button>
+            }
+          </div>
+        </div>
+        <div class="date-filter">
+          <span class="filter-label">{{ home()?.periodLabel }}</span>
+          <label>
+            <span class="visually-hidden">Von</span>
+            <input
+              type="date"
+              [value]="dateFrom()"
+              (input)="dateFrom.set($any($event.target).value)"
+            />
+          </label>
+          <span aria-hidden="true">–</span>
+          <label>
+            <span class="visually-hidden">Bis</span>
+            <input type="date" [value]="dateTo()" (input)="dateTo.set($any($event.target).value)" />
+          </label>
+          @if (dateFrom() || dateTo()) {
+            <button
+              class="clear-filter"
+              type="button"
+              aria-label="Eingaben löschen"
+              (click)="resetDates()"
+            >
+              ×
+            </button>
+          }
+        </div>
+      </section>
+      <section class="program-list" aria-live="polite">
+        @for (event of visibleEvents(); track event.slug) {
+          <article class="program-card">
+            @if (event.image) {
+              <a class="program-card-image" [href]="event.path">
+                <img [src]="event.image" [alt]="event.title" loading="lazy" />
+              </a>
+            }
+            <div class="program-card-main">
+              <span class="event-category">{{ event.category }}</span>
+              <a class="event-title" [href]="event.path">{{ event.title }}</a>
+              @if (event.subtitle) {
+                <p class="event-subtitle">{{ event.subtitle }}</p>
+              }
+              @if (event.summary) {
+                <p class="event-summary">{{ event.summary }}</p>
+              }
+              <span class="event-date">{{ event.calendarDate }}</span>
+            </div>
+            <a class="program-card-arrow" [href]="event.path" [attr.aria-label]="event.title">↗</a>
+          </article>
+        }
+      </section>
+    </main>
+  } @else if (currentEvent(); as event) {
+    <main class="page-layout content-page">
+      <article class="rich-content" [innerHTML]="event.html"></article>
+    </main>
+  } @else if (currentPage(); as page) {
+    <main class="page-layout content-page">
+      <article class="rich-content" [innerHTML]="page.html"></article>
+    </main>
+  } @else {
+    <main class="page-layout content-page">
+      <a href="/start">Start</a>
+    </main>
+  }
+
+  @if (settings(); as site) {
+    <footer class="site-footer">
+      <div class="footer-main section-wrap">
+        <a class="footer-brand" href="/start">
+          <img [src]="site.logo" alt="Kirche im Aufbruch" />
+        </a>
+        <nav class="footer-navigation" aria-label="Fußnavigation">
+          @for (link of site.footer; track link.href + link.label) {
+            <a [href]="link.href">{{ link.label }}</a>
+          }
+        </nav>
+        <a class="footer-up" href="#top" aria-label="Nach oben">↑</a>
+      </div>
+    </footer>
+  }
+</div>
