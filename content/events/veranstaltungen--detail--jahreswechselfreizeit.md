@@ -20,7 +20,7 @@ image: "/fileadmin/_processed_/a/0/csm_P1020816_a5cc952474.jpg"
 
 ### Jahreswechselfreizeit
 
-Dienstag, 29. Dezember 2026 \- Freitag, 01. Januar 2027 
+Dienstag, 29. Dezember 2026 \- Freitag, 05. Januar 2027 
 
 In gemeinschaftlicher Atmosphäre werden wir in der Gegenwart Gottes das alte Jahr beenden und mit seinen Verheißungen in das Jahr 2027 starten.  
   
